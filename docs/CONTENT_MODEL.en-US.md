@@ -6,7 +6,12 @@ SPDX-License-Identifier: GPL-3.0-only
 # Content and Offline Snapshot Model
 
 **Status:** initial product specification · **Version:** 0.1 · **Date:** 2026-12-12  
-**Russian edition:** [Модель содержания и офлайн-снимка](CONTENT_MODEL.ru.md)
+
+![ЯЗЫК](../assets/language-label-ru.png)[![РУССКИЙ — switch to Russian](../assets/language-ru-inactive.png)](CONTENT_MODEL.ru.md)![LANGUAGE](../assets/language-label-en.png)![ENGLISH (US) — current language](../assets/language-en-active.png)
+
+**Page language:** English (US)
+
+**Page type:** Product and content-model specification · **Navigation:** [Home](../README.en-US.md) · [Documentation](README.en-US.md)
 
 ## 1. Lanternpath's role
 

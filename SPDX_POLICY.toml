@@ -13,3 +13,8 @@ classification = "license-text"
 reason = "Complete, unmodified GNU GPL version 3 text; no Lanternpath authorship claim."
 source = "https://www.gnu.org/licenses/gpl-3.0.txt"
 rights_holder = "Free Software Foundation, Inc."
+
+# Binary media requires an exact TOML sidecar and a registered digest.
+[media_policy]
+supported_formats = ["image/png"]
+sidecar_suffix = ".license.toml"

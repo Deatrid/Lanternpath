@@ -6,7 +6,12 @@ SPDX-License-Identifier: GPL-3.0-only
 # Lanternpath Decision Log
 
 **Status:** initial decisions · **Date:** 2026-12-12  
-**Russian edition:** [Журнал проектных решений](DECISION_LOG.ru.md)
+
+![ЯЗЫК](../assets/language-label-ru.png)[![РУССКИЙ — switch to Russian](../assets/language-ru-inactive.png)](DECISION_LOG.ru.md)![LANGUAGE](../assets/language-label-en.png)![ENGLISH (US) — current language](../assets/language-en-active.png)
+
+**Page language:** English (US)
+
+**Page type:** Project decision log · **Navigation:** [Home](../README.en-US.md) · [Documentation](README.en-US.md)
 
 ## LANTERN-DEC-001 — Application purpose
 
@@ -55,3 +60,17 @@ SPDX-License-Identifier: GPL-3.0-only
 
 - **Status:** accepted.
 - **Decision:** Lanternpath starts as an independent repository with new Git history. Existing files, directories, images, code, and commits from Debian Personal Setup Guide and Moonwell are not transferred.
+
+## LANTERN-DEC-009 — Localised GitHub and documentation pages
+
+- **Status:** accepted.
+- **Decision:** the repository home page has two standalone editions: Russian `README.md` and English (US) `README.en-US.md`. Documentation has separate `docs/README.ru.md` and `docs/README.en-US.md` indexes that group pages by type and purpose.
+- **Navigation:** every page identifies its language and type, links to the home page and documentation in the current locale, and provides a switch to the language pair of the same page. Switching page type preserves the locale; switching locale preserves the page type.
+- **Rationale:** Russian is the primary localisation; separate pages and indexes make language ownership explicit and avoid mixed-language lists.
+
+## LANTERN-DEC-010 — Button-based GitHub locale selector
+
+- **Status:** accepted.
+- **Decision:** repository home pages and all documentation pages use the same compact four-segment local bar: “ЯЗЫК”, “РУССКИЙ”, “LANGUAGE”, and “ENGLISH (US)”. The active locale is blue and non-linked; the inactive button links to the corresponding page in the other locale.
+- **Rationale:** consistent, visible navigation without JavaScript, remote images, or remote fonts. PNG is used because SVG may not render in Firefox when viewing GitHub.
+- **Traceability:** each PNG has an individual `.license.toml` sidecar; images and sidecars are registered separately in `PROVENANCE.toml`.

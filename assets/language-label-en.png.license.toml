@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Deatrid
+# SPDX-License-Identifier: GPL-3.0-only
+asset = "assets/language-label-en.png"
+media_type = "image/png"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+purpose = "English language label segment in the GitHub Markdown language selector."
+sha256 = "89ac371110d168d02ce6c95c8cb1a202aa981ea9d48b484827960684b56fbc21"

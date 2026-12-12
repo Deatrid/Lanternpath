@@ -6,23 +6,28 @@ SPDX-License-Identifier: GPL-3.0-only
 # Реестр изученных источников и концепций
 
 **Дата анализа:** 2026-12-12 · **Статус:** исходная запись  
-**Английская редакция:** [Reviewed Reference Register](REFERENCE_REGISTER.en.md)
+
+![ЯЗЫК](../assets/language-label-ru.png)![РУССКИЙ — текущий язык](../assets/language-ru-active.png)![LANGUAGE](../assets/language-label-en.png)[![ENGLISH (US) — сменить язык](../assets/language-en-inactive.png)](REFERENCE_REGISTER.en-US.md)
+
+**Язык страницы:** Русский (основной)
+
+**Тип страницы:** Реестр источников и концепций · **Навигация:** [Главная](../README.md) · [Документация](README.ru.md)
 
 Этот реестр фиксирует, какие публичные материалы были изучены при формировании Lanternpath и какие идеи были выделены на концептуальном уровне. Запись в реестре не означает разрешения копировать исходные файлы или охраняемое выражение.
 
 ## 1. Debian Personal Setup Guide
 
-**Источник:** [Deatrid/Debian-Personal-Setup-Guide](https://github.com/Deatrid/Debian-Personal-Setup-Guide), ветвь `main`, просмотрена 2026-12-12.
+**Источник:** [Deatrid/Debian-Personal-Setup-Guide](https://github.com/Deatrid/Debian-Personal-Setup-Guide), `main` на commit `e334c75e13503b2ec012eca508bfca3deecdeaf7` (снимок от 2026-12-10); рассмотрен 2026-12-12.
 
 Изучены:
 
-- [README.md](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/main/README.md) — назначение, структура и точка входа;
-- [PROJECT_PRINCIPLES.ru.md](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/main/PROJECT_PRINCIPLES.ru.md) — Clean Room, источники, язык, авторство и лицензирование;
-- [QUALITY_ASSURANCE.ru.md](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/main/QUALITY_ASSURANCE.ru.md) — проверка технических утверждений, команд, последовательности и локализаций;
-- [SPDX_POLICY.ru.md](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/main/SPDX_POLICY.ru.md) и [PROVENANCE.toml](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/main/PROVENANCE.toml) — классификация, атрибуция и контроль целостности;
-- [CI_TRUST_MODEL.ru.md](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/main/CI_TRUST_MODEL.ru.md) — ограничения полномочий CI.
+- [README.md](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/e334c75e13503b2ec012eca508bfca3deecdeaf7/README.md) — назначение, структура и точка входа;
+- [PROJECT_PRINCIPLES.ru.md](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/e334c75e13503b2ec012eca508bfca3deecdeaf7/PROJECT_PRINCIPLES.ru.md) — Clean Room, источники, язык, авторство и лицензирование;
+- [QUALITY_ASSURANCE.ru.md](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/e334c75e13503b2ec012eca508bfca3deecdeaf7/QUALITY_ASSURANCE.ru.md) — проверка технических утверждений, команд, последовательности и локализаций;
+- [SPDX_POLICY.ru.md](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/e334c75e13503b2ec012eca508bfca3deecdeaf7/SPDX_POLICY.ru.md) и [PROVENANCE.toml](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/e334c75e13503b2ec012eca508bfca3deecdeaf7/PROVENANCE.toml) — классификация, атрибуция и контроль целостности;
+- [CI_TRUST_MODEL.ru.md](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/e334c75e13503b2ec012eca508bfca3deecdeaf7/CI_TRUST_MODEL.ru.md) — ограничения полномочий CI.
 
-**Дополнительно проверено:** действующие GitHub rulesets ветви `main` и архивных ветвей. Основная ветвь требует Pull Request и строгий status check; принудительное перемещение и удаление ветви запрещены, обход правил не настроен.
+**Дополнительно проверено 2026-12-12:** активные rulesets репозитория: `Protect main` (ID `28929783`), `Protect archives` (ID `28929959`) и `Protect archive source pins` (ID `29191366`). Для `main` обязательны Pull Request и строгая проверка `Validate project documentation`; force-push и удаление ветви запрещены, bypass-actors отсутствуют. Архивные правила используют отдельную проверку целостности снимка; обход правил также не настроен.
 
 **Концептуально применяем:** дисциплину источников, проверку команд и утверждений, явное различение фактов и непроверенного, отдельные языковые редакции, строгую маркировку и пофайловую прослеживаемость. Для Lanternpath не создаём постоянную ветвь архивов заранее: модель выпусков будет определена отдельно, вероятнее всего через version tags и release artifacts.
 
@@ -30,17 +35,17 @@ SPDX-License-Identifier: GPL-3.0-only
 
 ## 2. Moonwell
 
-**Источник:** [Deatrid/Moonwell](https://github.com/Deatrid/Moonwell), ветвь `main`, просмотрена 2026-12-12.
+**Источник:** [Deatrid/Moonwell](https://github.com/Deatrid/Moonwell), `main` на commit `f8c5d4f2d66a39c3869c9c6c867c8ed370b21325` (снимок от 2026-12-09); рассмотрен 2026-12-12.
 
 Изучены:
 
-- [PROJECT_PRINCIPLES.md](https://github.com/Deatrid/Moonwell/blob/main/docs/PROJECT_PRINCIPLES.md) — независимая разработка, этапность и критерии интерфейса;
-- [INTERFACE_CONCEPTS.md](https://github.com/Deatrid/Moonwell/blob/main/docs/INTERFACE_CONCEPTS.md) — задача, иерархия и состояния концептов;
-- [PROJECT_STRUCTURE.md](https://github.com/Deatrid/Moonwell/blob/main/docs/PROJECT_STRUCTURE.md) — структура без преждевременных пустых каталогов и технологических обязательств;
-- [SPDX_POLICY.md](https://github.com/Deatrid/Moonwell/blob/main/docs/SPDX_POLICY.md), [QUALITY_ASSURANCE.md](https://github.com/Deatrid/Moonwell/blob/main/docs/QUALITY_ASSURANCE.md), [VALIDATION_POLICY.md](https://github.com/Deatrid/Moonwell/blob/main/docs/VALIDATION_POLICY.md) и [ASSET_PROVENANCE.md](https://github.com/Deatrid/Moonwell/blob/main/docs/ASSET_PROVENANCE.md) — маркировка, тестирование и происхождение ресурсов;
-- [CI workflow](https://github.com/Deatrid/Moonwell/blob/main/.github/workflows/project-validation.yml) — минимальные права и проверки без публикации.
+- [PROJECT_PRINCIPLES.md](https://github.com/Deatrid/Moonwell/blob/f8c5d4f2d66a39c3869c9c6c867c8ed370b21325/docs/PROJECT_PRINCIPLES.md) — независимая разработка, этапность и критерии интерфейса;
+- [INTERFACE_CONCEPTS.md](https://github.com/Deatrid/Moonwell/blob/f8c5d4f2d66a39c3869c9c6c867c8ed370b21325/docs/INTERFACE_CONCEPTS.md) — задача, иерархия и состояния концептов;
+- [PROJECT_STRUCTURE.md](https://github.com/Deatrid/Moonwell/blob/f8c5d4f2d66a39c3869c9c6c867c8ed370b21325/docs/PROJECT_STRUCTURE.md) — структура без преждевременных пустых каталогов и технологических обязательств;
+- [SPDX_POLICY.md](https://github.com/Deatrid/Moonwell/blob/f8c5d4f2d66a39c3869c9c6c867c8ed370b21325/docs/SPDX_POLICY.md), [QUALITY_ASSURANCE.md](https://github.com/Deatrid/Moonwell/blob/f8c5d4f2d66a39c3869c9c6c867c8ed370b21325/docs/QUALITY_ASSURANCE.md), [VALIDATION_POLICY.md](https://github.com/Deatrid/Moonwell/blob/f8c5d4f2d66a39c3869c9c6c867c8ed370b21325/docs/VALIDATION_POLICY.md) и [ASSET_PROVENANCE.md](https://github.com/Deatrid/Moonwell/blob/f8c5d4f2d66a39c3869c9c6c867c8ed370b21325/docs/ASSET_PROVENANCE.md) — маркировка, тестирование и происхождение ресурсов;
+- [CI workflow](https://github.com/Deatrid/Moonwell/blob/f8c5d4f2d66a39c3869c9c6c867c8ed370b21325/.github/workflows/project-validation.yml) — минимальные права и проверки без публикации.
 
-**Дополнительно проверено:** активный ruleset ветви `main` требует Pull Request, обязательный status check, разрешение review conversations, сброс устаревших approvals и запрещает non-fast-forward и удаление ветви; обход правил не настроен.
+**Дополнительно проверено 2026-12-12:** активный ruleset `Moonwell main branch protection` (ID `28950821`) применяется к `refs/heads/main`: требует Pull Request, строгий status check `Validate repository, SPDX, and documentation`, разрешение review conversations, сбрасывает устаревшие approvals и запрещает non-fast-forward и удаление ветви. Bypass-actors отсутствуют.
 
 **Концептуально применяем:** функциональность прежде декора, понятную иерархию, предсказуемые состояния, адаптивность, доступность, соразмерность сложности, разделение спецификации и реализации, отсутствие фиктивной инфраструктуры.
 

@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Deatrid
+# SPDX-License-Identifier: GPL-3.0-only
+asset = "assets/language-en-active.png"
+media_type = "image/png"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+purpose = "Active English US button segment in the GitHub Markdown language selector."
+sha256 = "37bbd3e0e1678490b416c8aa3a05e1e65ef23db27fbc4eb39e73f38d90984503"

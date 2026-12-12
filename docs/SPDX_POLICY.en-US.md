@@ -6,7 +6,12 @@ SPDX-License-Identifier: GPL-3.0-only
 # SPDX and Provenance Policy
 
 **Status:** normative policy · **Version:** 0.1 · **Date:** 2026-12-12  
-**Russian edition:** [Политика SPDX и происхождения](SPDX_POLICY.ru.md)
+
+![ЯЗЫК](../assets/language-label-ru.png)[![РУССКИЙ — switch to Russian](../assets/language-ru-inactive.png)](SPDX_POLICY.ru.md)![LANGUAGE](../assets/language-label-en.png)![ENGLISH (US) — current language](../assets/language-en-active.png)
+
+**Page language:** English (US)
+
+**Page type:** Licensing and provenance policy · **Navigation:** [Home](../README.en-US.md) · [Documentation](README.en-US.md)
 
 ## 1. Purpose
 
@@ -48,6 +53,8 @@ Every new file must have an entry before validation can pass. Non-original files
 The initial check targets text formats that support comments. Before binary materials are introduced, extend the policy and validator: use exact `.license` sidecars, a separate media provenance register where justified, and record type, category, creator, rights holder, date, purpose, source, licence terms, and digest.
 
 Media directories are not created until a specific reviewed resource exists. External fonts, icons, illustrations, and sounds are not added for decoration alone.
+
+Raster assets use an exact PNG file and a TOML `<asset>.license.toml` sidecar. The sidecar records the asset path, MIME type, classification, origin, licence, rights holder, purpose, and image SHA-256. PNG files and sidecars are registered separately in `PROVENANCE.toml`; the validator checks the PNG signature, metadata, and digest.
 
 ## 7. Validation limits
 
