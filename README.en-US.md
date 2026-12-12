@@ -8,6 +8,8 @@ SPDX-License-Identifier: GPL-3.0-only
 
 ![ЯЗЫК](assets/language-label-ru.png)[![РУССКИЙ — switch to Russian](assets/language-ru-inactive.png)](README.md)![LANGUAGE](assets/language-label-en.png)![ENGLISH (US) — current language](assets/language-en-active.png)
 
+**Page language:** English (US)
+
 **Page type:** Project home · **Navigation:** [Home](README.en-US.md) · [Documentation](docs/README.en-US.md)
 
 **Lanternpath** is a small portable application for reading the [Debian Personal Setup Guide](https://github.com/Deatrid/Debian-Personal-Setup-Guide) without a permanent internet connection.

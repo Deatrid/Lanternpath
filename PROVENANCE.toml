@@ -54,7 +54,7 @@ classification = "project-original"
 origin = "created-for-project"
 license = "GPL-3.0-only"
 copyright = ["2026 Deatrid"]
-sha256 = "a1e47e68cd16741a7ff3a0668cd080dad7e9d7901b171f0eaf255d1ca6ff6841"
+sha256 = "184c76c01d40187c407e4c849308235ba7469963835d1f43d17887d8f7552876"
 
 [[files]]
 path = "README.md"
@@ -62,7 +62,7 @@ classification = "project-original"
 origin = "created-for-project"
 license = "GPL-3.0-only"
 copyright = ["2026 Deatrid"]
-sha256 = "0059a15fc6e1d8a156cd4ddc70ab5a5ed00f7ab88c7e7d06f1083214e062cb33"
+sha256 = "38ded8a2a8d6f8486be1706488d0d51bff66860f060f8ae50ce33839a851a6aa"
 
 [[files]]
 path = "SPDX_POLICY.toml"
@@ -78,7 +78,7 @@ classification = "project-original"
 origin = "created-for-project"
 license = "GPL-3.0-only"
 copyright = ["2026 Deatrid"]
-sha256 = "14a277255b8836a050862164592bbbe1a62b77dcc039e4b7ed615c37b58af862"
+sha256 = "4c69b756a96609386e017dc1d6afd06d317eb177b27804a8189d380f193d613d"
 
 [[files]]
 path = "docs/CI_TRUST_MODEL.ru.md"
@@ -86,7 +86,7 @@ classification = "project-original"
 origin = "created-for-project"
 license = "GPL-3.0-only"
 copyright = ["2026 Deatrid"]
-sha256 = "d0a66fff781d136fa6e8de9eec67330683e321845a6a622b264861df9a3bea99"
+sha256 = "01bc5f1e359d97d33bff96cbf0ef45c362d537f8d34a8fcea0323e86aebd8373"
 
 [[files]]
 path = "docs/CONTENT_MODEL.en-US.md"
@@ -94,7 +94,7 @@ classification = "project-original"
 origin = "created-for-project"
 license = "GPL-3.0-only"
 copyright = ["2026 Deatrid"]
-sha256 = "7a4a4c13658193bb7f54e7fc8a2416f39160290472b565630aeb31bd0395be86"
+sha256 = "77fbe359a2537922721ecc4be6c2912d1843b635f501106f8c8a40d121c4dd93"
 
 [[files]]
 path = "docs/CONTENT_MODEL.ru.md"
@@ -102,7 +102,7 @@ classification = "project-original"
 origin = "created-for-project"
 license = "GPL-3.0-only"
 copyright = ["2026 Deatrid"]
-sha256 = "3ace93f6ec2887f48fbcb3ab73e666cbd65da339d1cb5ecb01fb0bcb71a88720"
+sha256 = "b8a30d5180e87c6519b0f5da1842989d2aa5fc41c7816369a22d058420328c96"
 
 [[files]]
 path = "docs/DECISION_LOG.en-US.md"
@@ -110,7 +110,7 @@ classification = "project-original"
 origin = "created-for-project"
 license = "GPL-3.0-only"
 copyright = ["2026 Deatrid"]
-sha256 = "c4260faa5bce18efd3b395382338ee581960bc7298a7b197a2288f4987f47062"
+sha256 = "8fa3650fedef4fd08cb1d026ddb09ec37f88b398d0bee578a9caab8db49869da"
 
 [[files]]
 path = "docs/DECISION_LOG.ru.md"
@@ -118,7 +118,7 @@ classification = "project-original"
 origin = "created-for-project"
 license = "GPL-3.0-only"
 copyright = ["2026 Deatrid"]
-sha256 = "eb2530c935697b69e8ab894c9170865c50bab99da14d7f5f7c167f98db7cf4e2"
+sha256 = "b8ecb1f67d96627c53a83233396f2c3ecf62db6e464dbeae19258357b7520916"
 
 [[files]]
 path = "docs/PROJECT_PRINCIPLES.en-US.md"
@@ -174,7 +174,7 @@ classification = "project-original"
 origin = "created-for-project"
 license = "GPL-3.0-only"
 copyright = ["2026 Deatrid"]
-sha256 = "8208232054c3ca9e3a49a16170d0a6a9d3841111e1f03f84de1db8f4938a7b3f"
+sha256 = "266739cb798cdae43da8ad8473a27985fa4da6fd856fbf95d87b47a2bbd456e5"
 
 [[files]]
 path = "docs/README.ru.md"
@@ -182,7 +182,7 @@ classification = "project-original"
 origin = "created-for-project"
 license = "GPL-3.0-only"
 copyright = ["2026 Deatrid"]
-sha256 = "99bc300814f9b35c893136984e15fd422d2de4f333b8cc4964373f6b9e58be34"
+sha256 = "5926e97b10718fb5fe56ded7980c4588bf5236d2796820faf5dc1cd2e4b4ab17"
 
 [[files]]
 path = "docs/REFERENCE_REGISTER.en-US.md"
@@ -278,7 +278,7 @@ classification = "project-original"
 origin = "created-for-project"
 license = "GPL-3.0-only"
 copyright = ["2026 Deatrid"]
-sha256 = "3a8b6bfb6e684389084c6c7273f39008f48e12778db6d4db049f3a82d3d1d35a"
+sha256 = "47030559f61a95fdb0baf9d018217011dcde0d17aad8e9362148e5349414adbc"
 
 [[files]]
 path = "assets/language-label-ru.png.license.toml"
@@ -326,4 +326,4 @@ classification = "project-original"
 origin = "created-for-project"
 license = "GPL-3.0-only"
 copyright = ["2026 Deatrid"]
-sha256 = "ce7a4f3f67f114c2045e53242e9c13734d80ea6f2d24cbc1b3471d08669fb458"
+sha256 = "405103efc3f5eb5826bb2486692676ca4d3d934064054ada5ca81efd1bac77ac"

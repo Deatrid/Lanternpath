@@ -9,6 +9,8 @@ SPDX-License-Identifier: GPL-3.0-only
 
 ![ЯЗЫК](../assets/language-label-ru.png)![РУССКИЙ — текущий язык](../assets/language-ru-active.png)![LANGUAGE](../assets/language-label-en.png)[![ENGLISH (US) — сменить язык](../assets/language-en-inactive.png)](DECISION_LOG.en-US.md)
 
+**Язык страницы:** Русский (основной)
+
 **Тип страницы:** Журнал проектных решений · **Навигация:** [Главная](../README.md) · [Документация](README.ru.md)
 
 ## LANTERN-DEC-001 — Назначение приложения
