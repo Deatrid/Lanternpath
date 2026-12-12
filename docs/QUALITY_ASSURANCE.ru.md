@@ -9,6 +9,8 @@ SPDX-License-Identifier: GPL-3.0-only
 
 ![ЯЗЫК](../assets/language-label-ru.png)![РУССКИЙ — текущий язык](../assets/language-ru-active.png)![LANGUAGE](../assets/language-label-en.png)[![ENGLISH (US) — сменить язык](../assets/language-en-inactive.png)](QUALITY_ASSURANCE.en-US.md)
 
+**Язык страницы:** Русский (основной)
+
 **Тип страницы:** Политика обеспечения качества · **Навигация:** [Главная](../README.md) · [Документация](README.ru.md)
 
 ## 1. Модель качества

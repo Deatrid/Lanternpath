@@ -9,6 +9,8 @@ SPDX-License-Identifier: GPL-3.0-only
 
 ![ЯЗЫК](../assets/language-label-ru.png)![РУССКИЙ — текущий язык](../assets/language-ru-active.png)![LANGUAGE](../assets/language-label-en.png)[![ENGLISH (US) — сменить язык](../assets/language-en-inactive.png)](REFERENCE_REGISTER.en-US.md)
 
+**Язык страницы:** Русский (основной)
+
 **Тип страницы:** Реестр источников и концепций · **Навигация:** [Главная](../README.md) · [Документация](README.ru.md)
 
 Этот реестр фиксирует, какие публичные материалы были изучены при формировании Lanternpath и какие идеи были выделены на концептуальном уровне. Запись в реестре не означает разрешения копировать исходные файлы или охраняемое выражение.

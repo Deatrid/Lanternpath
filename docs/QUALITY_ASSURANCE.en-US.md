@@ -9,6 +9,8 @@ SPDX-License-Identifier: GPL-3.0-only
 
 ![ЯЗЫК](../assets/language-label-ru.png)[![РУССКИЙ — switch to Russian](../assets/language-ru-inactive.png)](QUALITY_ASSURANCE.ru.md)![LANGUAGE](../assets/language-label-en.png)![ENGLISH (US) — current language](../assets/language-en-active.png)
 
+**Page language:** English (US)
+
 **Page type:** Quality assurance policy · **Navigation:** [Home](../README.en-US.md) · [Documentation](README.en-US.md)
 
 ## 1. Quality model

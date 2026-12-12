@@ -9,6 +9,8 @@ SPDX-License-Identifier: GPL-3.0-only
 
 ![ЯЗЫК](../assets/language-label-ru.png)![РУССКИЙ — текущий язык](../assets/language-ru-active.png)![LANGUAGE](../assets/language-label-en.png)[![ENGLISH (US) — сменить язык](../assets/language-en-inactive.png)](PROJECT_STRUCTURE.en-US.md)
 
+**Язык страницы:** Русский (основной)
+
 **Тип страницы:** Спецификация структуры репозитория · **Навигация:** [Главная](../README.md) · [Документация](README.ru.md)
 
 ## 1. Принцип организации
