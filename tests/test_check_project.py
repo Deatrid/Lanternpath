@@ -9,6 +9,8 @@ import hashlib
 import subprocess
 import tempfile
 import unittest
+import struct
+import zlib
 from pathlib import Path
 
 from scripts.check_project import (
@@ -18,6 +20,7 @@ from scripts.check_project import (
     documentation_index_errors,
     markdown_link_errors,
     media_sidecar_errors,
+    png_format_errors,
     sha256_file,
     spdx_header_errors,
     update_provenance,
@@ -28,6 +31,18 @@ SPDX-FileCopyrightText: 2026 Example Author
 SPDX-License-Identifier: GPL-3.0-only
 -->
 """
+
+def valid_test_png() -> bytes:
+    def chunk(kind: bytes, payload: bytes) -> bytes:
+        crc = zlib.crc32(payload, zlib.crc32(kind)) & 0xffffffff
+        return struct.pack(">I", len(payload)) + kind + payload + struct.pack(">I", crc)
+
+    signature = bytes.fromhex("89504e470d0a1a0a")
+    ihdr = struct.pack(">IIBBBBB", 1, 1, 8, 6, 0, 0, 0)
+    scanline = b"\x00\x20\x40\x60\xff"
+    return signature + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(scanline)) + chunk(b"IEND", b"")
+
+
 
 
 class SPDXHeaderTests(unittest.TestCase):
@@ -220,9 +235,20 @@ class LinkedImageMarkdownTests(unittest.TestCase):
             root = Path(temporary)
             (root / "assets").mkdir()
             (root / "assets/button.png").write_bytes(b"image")
+            (root / "README.md").write_text("# Home\n", encoding="utf-8")
             content = "[![English](assets/button.png)](README.md)\n"
             (root / "index.md").write_text(content, encoding="utf-8")
             self.assertEqual(markdown_link_errors(root, "index.md", content), [])
+
+    def test_rejects_missing_destination_of_linked_image(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "assets").mkdir()
+            (root / "assets/button.png").write_bytes(b"image")
+            content = "[![English](assets/button.png)](missing-page.md)\n"
+            (root / "index.md").write_text(content, encoding="utf-8")
+            errors = markdown_link_errors(root, "index.md", content)
+            self.assertTrue(any("missing local link target: missing-page.md" in item for item in errors))
 
     def test_rejects_missing_image_source_inside_linked_image(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -252,7 +278,7 @@ class MediaSidecarTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             (root / "assets").mkdir()
-            data = bytes.fromhex("89504e470d0a1a0a") + b"minimal-test-payload"
+            data = valid_test_png()
             (root / "assets/button.png").write_bytes(data)
             digest = hashlib.sha256(data).hexdigest()
             content = self._sidecar("assets/button.png", digest)
@@ -261,11 +287,33 @@ class MediaSidecarTests(unittest.TestCase):
                 [],
             )
 
-    def test_rejects_sidecar_with_wrong_asset_digest(self) -> None:
+
+    def test_rejects_signature_only_fake_png_even_with_matching_digest(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             (root / "assets").mkdir()
             data = bytes.fromhex("89504e470d0a1a0a") + b"minimal-test-payload"
+            (root / "assets/button.png").write_bytes(data)
+            digest = hashlib.sha256(data).hexdigest()
+            content = self._sidecar("assets/button.png", digest)
+            errors = media_sidecar_errors(root, "assets/button.png.license.toml", content)
+            self.assertTrue(any("PNG" in item for item in errors))
+
+    def test_png_validator_rejects_missing_iend(self) -> None:
+        errors = png_format_errors(valid_test_png()[:-12], "button.png")
+        self.assertTrue(any("missing terminal IEND" in item for item in errors))
+
+    def test_png_validator_rejects_chunk_crc_mismatch(self) -> None:
+        data = bytearray(valid_test_png())
+        data[-13] ^= 0x01
+        errors = png_format_errors(bytes(data), "button.png")
+        self.assertTrue(any("CRC mismatch" in item for item in errors))
+
+    def test_rejects_sidecar_with_wrong_asset_digest(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "assets").mkdir()
+            data = valid_test_png()
             (root / "assets/button.png").write_bytes(data)
             content = self._sidecar("assets/button.png", "0" * 64)
             errors = media_sidecar_errors(root, "assets/button.png.license.toml", content)

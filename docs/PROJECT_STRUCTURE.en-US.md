@@ -30,7 +30,8 @@ Lanternpath/
 │   ├── language-ru-inactive.png
 │   ├── language-label-en.png
 │   ├── language-en-active.png
-│   └── language-en-inactive.png
+│   ├── language-en-inactive.png
+│   └── *.png.license.toml
 ├── docs/
 │   ├── README.ru.md
 │   ├── README.en-US.md
@@ -55,7 +56,6 @@ This is the actual initial foundation, not a claim that the application has been
 ## 3. Directories intentionally deferred
 
 - `src/` — added after the application architecture and technology are approved.
-- `assets/` — contains original local PNG segments for the GitHub language selector; additional assets are added only for a concrete need.
 - `content/` or `vendor/` — added when controlled import of an upstream documentation snapshot is implemented.
 - `packaging/` — added after a reproducible AppImage and portable EXE packaging process is defined.
 - `build/` and `dist/` — generated outputs, not source; they are not committed without a separate decision.
@@ -75,7 +75,8 @@ Do not add empty directories, placeholder files, fictitious build configurations
 | `.gitignore` | Excludes local and generated files |
 | `.github/workflows/` | Minimal unprivileged CI validation |
 | `scripts/`, `tests/` | Repository validator and tests for the validator |
-| `assets/` | Original local PNG segments for the GitHub language selector |\n| `docs/` | Normative, product, and maintenance documents |
+| `assets/` | Original local PNG segments for the GitHub language selector and their TOML sidecars |
+| `docs/` | Normative, product, and maintenance documents |
 
 ## 5. Technology neutrality
 

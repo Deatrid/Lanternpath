@@ -9,9 +9,11 @@ import argparse
 import hashlib
 import json
 import re
+import struct
 import subprocess
 import sys
 import tomllib
+import zlib
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 
@@ -74,8 +76,7 @@ def media_sidecar_errors(root: Path, relative_path: str, text: str) -> list[str]
         data = asset_path.read_bytes()
     except (OSError, tomllib.TOMLDecodeError) as exc:
         return [f"{relative_path}: cannot read media sidecar or asset: {exc}"]
-    if not data.startswith(PNG_SIGNATURE):
-        errors.append(f"{asset_relative}: invalid PNG signature")
+    errors.extend(png_format_errors(data, asset_relative))
     expected = {
         "asset": asset_relative,
         "media_type": "image/png",
@@ -93,6 +94,121 @@ def media_sidecar_errors(root: Path, relative_path: str, text: str) -> list[str]
         errors.append(f"{relative_path}: purpose must be a non-empty string")
     if metadata.get("sha256") != sha256_bytes(data):
         errors.append(f"{relative_path}: SHA-256 does not match {asset_relative}")
+    return errors
+
+
+
+def png_format_errors(data: bytes, label: str) -> list[str]:
+    """Validate PNG chunks, CRCs, and decoded non-interlaced scanlines."""
+    errors: list[str] = []
+    prefix = f"{label}: "
+    if not data.startswith(PNG_SIGNATURE):
+        return [prefix + "invalid PNG signature"]
+    offset = len(PNG_SIGNATURE)
+    ihdr: tuple[int, int, int, int, int] | None = None
+    idat_chunks: list[bytes] = []
+    seen_ihdr = False
+    seen_idat = False
+    idat_closed = False
+    seen_iend = False
+    known_critical = {b"IHDR", b"PLTE", b"IDAT", b"IEND"}
+    while offset < len(data):
+        if len(data) - offset < 12:
+            errors.append(prefix + "truncated PNG chunk header or terminal chunk")
+            break
+        length = struct.unpack(">I", data[offset:offset + 4])[0]
+        chunk_type = data[offset + 4:offset + 8]
+        chunk_name = chunk_type.decode("ascii", errors="replace")
+        if length > len(data) - offset - 12:
+            errors.append(prefix + f"truncated {chunk_name} chunk")
+            break
+        payload_start = offset + 8
+        payload_end = payload_start + length
+        payload = data[payload_start:payload_end]
+        stored_crc = struct.unpack(">I", data[payload_end:payload_end + 4])[0]
+        actual_crc = zlib.crc32(payload, zlib.crc32(chunk_type)) & 0xffffffff
+        if stored_crc != actual_crc:
+            errors.append(prefix + f"CRC mismatch in {chunk_name} chunk")
+        if not seen_ihdr and chunk_type != b"IHDR":
+            errors.append(prefix + "IHDR must be the first PNG chunk")
+        if chunk_type == b"IHDR":
+            if seen_ihdr or offset != len(PNG_SIGNATURE):
+                errors.append(prefix + "PNG must contain exactly one leading IHDR chunk")
+            elif length != 13:
+                errors.append(prefix + "IHDR chunk must contain exactly 13 bytes")
+            else:
+                width, height = struct.unpack(">II", payload[:8])
+                bit_depth, color_type, compression, filter_method, interlace = payload[8:]
+                ihdr = (width, height, bit_depth, color_type, interlace)
+                if width == 0 or height == 0:
+                    errors.append(prefix + "PNG width and height must be non-zero")
+                if compression != 0 or filter_method != 0:
+                    errors.append(prefix + "unsupported PNG compression or filter method")
+                if interlace != 0:
+                    errors.append(prefix + "only non-interlaced PNG images are accepted")
+            seen_ihdr = True
+        elif chunk_type == b"IDAT":
+            if not seen_ihdr:
+                errors.append(prefix + "IDAT appears before IHDR")
+            if idat_closed:
+                errors.append(prefix + "IDAT chunks must be consecutive")
+            seen_idat = True
+            idat_chunks.append(payload)
+        elif chunk_type == b"IEND":
+            if length != 0:
+                errors.append(prefix + "IEND chunk must be empty")
+            if not seen_idat:
+                errors.append(prefix + "PNG is missing image data before IEND")
+            seen_iend = True
+        else:
+            if seen_idat:
+                idat_closed = True
+            if chunk_type and 65 <= chunk_type[0] <= 90 and chunk_type not in known_critical:
+                errors.append(prefix + f"unknown critical PNG chunk {chunk_name}")
+        offset += 12 + length
+        if chunk_type == b"IEND":
+            if offset != len(data):
+                errors.append(prefix + "unexpected bytes after IEND")
+            break
+    if not seen_ihdr:
+        errors.append(prefix + "PNG is missing IHDR")
+    if not seen_idat:
+        errors.append(prefix + "PNG is missing IDAT image data")
+    if not seen_iend:
+        errors.append(prefix + "PNG is missing terminal IEND")
+    if ihdr is not None and seen_idat and idat_chunks and not any("only non-interlaced" in item for item in errors):
+        width, height, bit_depth, color_type, _interlace = ihdr
+        channels_by_type = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}
+        valid_depths = {0: {1, 2, 4, 8, 16}, 2: {8, 16}, 3: {1, 2, 4, 8}, 4: {8, 16}, 6: {8, 16}}
+        if color_type not in channels_by_type or bit_depth not in valid_depths.get(color_type, set()):
+            errors.append(prefix + "invalid PNG bit-depth and colour-type combination")
+        elif width > 0 and height > 0:
+            channels = channels_by_type[color_type]
+            row_bytes = (width * channels * bit_depth + 7) // 8
+            expected_size = height * (row_bytes + 1)
+            if expected_size > 64 * 1024 * 1024:
+                errors.append(prefix + "decoded PNG exceeds the 64 MiB validation limit")
+            else:
+                try:
+                    decoder = zlib.decompressobj()
+                    decoded = decoder.decompress(b"".join(idat_chunks), expected_size + 1)
+                    if decoder.unconsumed_tail or len(decoded) > expected_size:
+                        errors.append(prefix + "decoded PNG data exceeds the declared dimensions")
+                    else:
+                        decoded += decoder.flush()
+                        if len(decoded) != expected_size:
+                            errors.append(prefix + "decoded PNG data length does not match IHDR dimensions")
+                        if not decoder.eof:
+                            errors.append(prefix + "PNG image data has an incomplete zlib stream")
+                        if decoder.unused_data:
+                            errors.append(prefix + "unexpected data follows the PNG zlib stream")
+                        if len(decoded) == expected_size:
+                            for row in range(height):
+                                if decoded[row * (row_bytes + 1)] > 4:
+                                    errors.append(prefix + "PNG scanline contains an invalid filter type")
+                                    break
+                except zlib.error as exc:
+                    errors.append(prefix + f"cannot decompress PNG image data: {exc}")
     return errors
 
 
@@ -141,11 +257,13 @@ def spdx_header_errors(relative_path: str, text: str) -> list[str]:
 
 
 def markdown_link_errors(root: Path, relative_path: str, text: str) -> list[str]:
-    """Check relative Markdown destinations and reject paths escaping the repository."""
+    """Check both destinations of nested linked images and ordinary Markdown links."""
     errors: list[str] = []
     in_fence = False
     link_pattern = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+    linked_image_pattern = re.compile(r"\[!\[[^\]]*\]\(([^)]+)\)\]\(([^)]+)\)")
     source = root / relative_path
+    root_resolved = root.resolve()
     for line_number, line in enumerate(text.splitlines(), 1):
         stripped = line.lstrip()
         if stripped.startswith("```") or stripped.startswith("~~~"):
@@ -153,24 +271,23 @@ def markdown_link_errors(root: Path, relative_path: str, text: str) -> list[str]
             continue
         if in_fence:
             continue
-        for match in link_pattern.finditer(line):
-            raw_target = match.group(1).strip().split(maxsplit=1)[0].strip("<>")
+        targets = {match.group(1) for match in link_pattern.finditer(line)}
+        for match in linked_image_pattern.finditer(line):
+            targets.add(match.group(2))
+        for raw in targets:
+            raw_target = raw.strip().split(maxsplit=1)[0].strip("<>")
             parsed = urlsplit(raw_target)
             if parsed.scheme or parsed.netloc or not parsed.path:
                 continue
             target_path = Path(unquote(parsed.path))
             resolved = (source.parent / target_path).resolve()
             try:
-                resolved.relative_to(root.resolve())
+                resolved.relative_to(root_resolved)
             except ValueError:
-                errors.append(
-                    f"{relative_path}:{line_number}: relative link escapes repository: {raw_target}"
-                )
+                errors.append(f"{relative_path}:{line_number}: relative link escapes repository: {raw_target}")
                 continue
             if not resolved.exists():
-                errors.append(
-                    f"{relative_path}:{line_number}: missing local link target: {raw_target}"
-                )
+                errors.append(f"{relative_path}:{line_number}: missing local link target: {raw_target}")
     return errors
 
 
@@ -416,8 +533,7 @@ def validate_project(root: Path) -> list[str]:
             if sidecar not in inventory_set:
                 errors.append(f"{relative_path}: missing exact media sidecar {sidecar}")
             try:
-                if not path.read_bytes().startswith(PNG_SIGNATURE):
-                    errors.append(f"{relative_path}: invalid PNG signature")
+                errors.extend(png_format_errors(path.read_bytes(), relative_path))
             except OSError as exc:
                 errors.append(f"{relative_path}: cannot read binary media: {exc}")
             continue

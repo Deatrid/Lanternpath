@@ -32,13 +32,14 @@ CI validates the repository and validator tests. Until the application is implem
 1. Runs the validator's Python unit tests.
 2. Checks required files, SPDX headers, classifications, and the provenance register.
 3. Verifies file and LICENSE SHA-256 values.
-4. Checks local Markdown links and localisation pairs.
+4. Checks local Markdown links, including both the image source and outer destination of a nested linked image.
+5. Validates PNG structure: chunk order and termination, CRCs, dimensions, compressed image data, and scanline filters.
 
 The single required status context is named `Validate repository and project policy`.
 
 ## 4. Main branch protection
 
-After creating the GitHub repository, enable an active ruleset for `refs/heads/main`:
+The remote GitHub repository has already been created. A check on 2026-12-12 returned an empty list of repository rulesets. The available read permissions did not allow classic branch protection to be confirmed. Therefore, protection of `main` is **unverified**: these results prove neither the presence nor the absence of legacy branch protection. Before the first merge, manually inspect `Settings → Rules → Rulesets` and `Settings → Branches`. If no protection is configured, enable an active ruleset for `refs/heads/main` with the following requirements:
 
 - changes to `main` must arrive through Pull Requests;
 - required strict status check: `Validate repository and project policy`; the check must apply to the current HEAD and the branch must be up to date with its base;
@@ -47,7 +48,7 @@ After creating the GitHub repository, enable an active ruleset for `refs/heads/m
 - a personal repository with one maintainer may require zero approvals; revisit this when independent maintainers join;
 - the owner is not granted a default bypass.
 
-GitHub settings are not part of the local repository and must be verified separately after the remote repository is created.
+GitHub settings are outside the local repository. Verify them again after applying the rules and record the result in the maintenance log.
 
 ## 5. Trust boundary
 

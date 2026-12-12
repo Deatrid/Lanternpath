@@ -17,17 +17,17 @@ This register records the public materials reviewed while forming Lanternpath an
 
 ## 1. Debian Personal Setup Guide
 
-**Source:** [Deatrid/Debian-Personal-Setup-Guide](https://github.com/Deatrid/Debian-Personal-Setup-Guide), `main` branch, reviewed on 2026-12-12.
+**Source:** [Deatrid/Debian-Personal-Setup-Guide](https://github.com/Deatrid/Debian-Personal-Setup-Guide), `main` at commit `e334c75e13503b2ec012eca508bfca3deecdeaf7` (snapshot dated 2026-12-10); examined on 2026-12-12.
 
 Reviewed:
 
-- [README.md](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/main/README.md) — purpose, structure, and entry point;
-- [PROJECT_PRINCIPLES.ru.md](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/main/PROJECT_PRINCIPLES.ru.md) — Clean Room, sources, language, authorship, and licensing;
-- [QUALITY_ASSURANCE.ru.md](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/main/QUALITY_ASSURANCE.ru.md) — verification of technical claims, commands, sequence, and localisation;
-- [SPDX_POLICY.ru.md](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/main/SPDX_POLICY.ru.md) and [PROVENANCE.toml](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/main/PROVENANCE.toml) — classification, attribution, and integrity;
-- [CI_TRUST_MODEL.ru.md](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/main/CI_TRUST_MODEL.ru.md) — CI permission boundaries.
+- [README.md](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/e334c75e13503b2ec012eca508bfca3deecdeaf7/README.md) — purpose, structure, and entry point;
+- [PROJECT_PRINCIPLES.ru.md](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/e334c75e13503b2ec012eca508bfca3deecdeaf7/PROJECT_PRINCIPLES.ru.md) — Clean Room, sources, language, authorship, and licensing;
+- [QUALITY_ASSURANCE.ru.md](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/e334c75e13503b2ec012eca508bfca3deecdeaf7/QUALITY_ASSURANCE.ru.md) — verification of technical claims, commands, sequence, and localisation;
+- [SPDX_POLICY.ru.md](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/e334c75e13503b2ec012eca508bfca3deecdeaf7/SPDX_POLICY.ru.md) and [PROVENANCE.toml](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/e334c75e13503b2ec012eca508bfca3deecdeaf7/PROVENANCE.toml) — classification, attribution, and integrity;
+- [CI_TRUST_MODEL.ru.md](https://github.com/Deatrid/Debian-Personal-Setup-Guide/blob/e334c75e13503b2ec012eca508bfca3deecdeaf7/CI_TRUST_MODEL.ru.md) — CI permission boundaries.
 
-**Also reviewed:** the active GitHub rulesets for `main` and archive branches. The main branch requires Pull Requests and a strict status check; force updates and branch deletion are prohibited, and no bypass is configured.
+**Also reviewed on 2026-12-12:** the repository's active rulesets are `Protect main` (ID `28929783`), `Protect archives` (ID `28929959`), and `Protect archive source pins` (ID `29191366`). The `main` ruleset requires Pull Requests and the strict `Validate project documentation` status check, prohibits force pushes and deletion, and has no bypass actors. Archive rules use a separate snapshot-integrity status check and also have no bypass actors.
 
 **Concepts adopted:** source discipline, verification of commands and claims, explicit separation of facts from unverified material, separate language editions, strict notices, and per-file traceability. For Lanternpath, no permanent archive branch is created in advance; the release model will be decided separately, likely using version tags and release artifacts.
 
@@ -35,17 +35,17 @@ Reviewed:
 
 ## 2. Moonwell
 
-**Source:** [Deatrid/Moonwell](https://github.com/Deatrid/Moonwell), `main` branch, reviewed on 2026-12-12.
+**Source:** [Deatrid/Moonwell](https://github.com/Deatrid/Moonwell), `main` at commit `f8c5d4f2d66a39c3869c9c6c867c8ed370b21325` (snapshot dated 2026-12-09); examined on 2026-12-12.
 
 Reviewed:
 
-- [PROJECT_PRINCIPLES.md](https://github.com/Deatrid/Moonwell/blob/main/docs/PROJECT_PRINCIPLES.md) — independent development, staged workflow, and interface criteria;
-- [INTERFACE_CONCEPTS.md](https://github.com/Deatrid/Moonwell/blob/main/docs/INTERFACE_CONCEPTS.md) — user task, hierarchy, and concept states;
-- [PROJECT_STRUCTURE.md](https://github.com/Deatrid/Moonwell/blob/main/docs/PROJECT_STRUCTURE.md) — structure without premature empty directories or technology commitments;
-- [SPDX_POLICY.md](https://github.com/Deatrid/Moonwell/blob/main/docs/SPDX_POLICY.md), [QUALITY_ASSURANCE.md](https://github.com/Deatrid/Moonwell/blob/main/docs/QUALITY_ASSURANCE.md), [VALIDATION_POLICY.md](https://github.com/Deatrid/Moonwell/blob/main/docs/VALIDATION_POLICY.md), and [ASSET_PROVENANCE.md](https://github.com/Deatrid/Moonwell/blob/main/docs/ASSET_PROVENANCE.md) — notices, testing, and asset provenance;
-- [CI workflow](https://github.com/Deatrid/Moonwell/blob/main/.github/workflows/project-validation.yml) — minimum permissions and validation without publishing.
+- [PROJECT_PRINCIPLES.md](https://github.com/Deatrid/Moonwell/blob/f8c5d4f2d66a39c3869c9c6c867c8ed370b21325/docs/PROJECT_PRINCIPLES.md) — independent development, staged workflow, and interface criteria;
+- [INTERFACE_CONCEPTS.md](https://github.com/Deatrid/Moonwell/blob/f8c5d4f2d66a39c3869c9c6c867c8ed370b21325/docs/INTERFACE_CONCEPTS.md) — user task, hierarchy, and concept states;
+- [PROJECT_STRUCTURE.md](https://github.com/Deatrid/Moonwell/blob/f8c5d4f2d66a39c3869c9c6c867c8ed370b21325/docs/PROJECT_STRUCTURE.md) — structure without premature empty directories or technology commitments;
+- [SPDX_POLICY.md](https://github.com/Deatrid/Moonwell/blob/f8c5d4f2d66a39c3869c9c6c867c8ed370b21325/docs/SPDX_POLICY.md), [QUALITY_ASSURANCE.md](https://github.com/Deatrid/Moonwell/blob/f8c5d4f2d66a39c3869c9c6c867c8ed370b21325/docs/QUALITY_ASSURANCE.md), [VALIDATION_POLICY.md](https://github.com/Deatrid/Moonwell/blob/f8c5d4f2d66a39c3869c9c6c867c8ed370b21325/docs/VALIDATION_POLICY.md), and [ASSET_PROVENANCE.md](https://github.com/Deatrid/Moonwell/blob/f8c5d4f2d66a39c3869c9c6c867c8ed370b21325/docs/ASSET_PROVENANCE.md) — notices, testing, and asset provenance;
+- [CI workflow](https://github.com/Deatrid/Moonwell/blob/f8c5d4f2d66a39c3869c9c6c867c8ed370b21325/.github/workflows/project-validation.yml) — minimum permissions and validation without publishing.
 
-**Also reviewed:** the active `main` ruleset requires Pull Requests, a required status check, resolved review conversations, dismissal of stale approvals, and prohibits non-fast-forward updates and branch deletion; no bypass is configured.
+**Also reviewed on 2026-12-12:** the active `Moonwell main branch protection` ruleset (ID `28950821`) applies to `refs/heads/main`: it requires Pull Requests, the strict `Validate repository, SPDX, and documentation` status check, resolved review conversations, dismissal of stale approvals, and prohibits non-fast-forward updates and branch deletion. It has no bypass actors.
 
 **Concepts adopted:** function before decoration, clear hierarchy, predictable states, responsiveness, accessibility, proportionate complexity, separation of specification and implementation, and no fictitious infrastructure.
 
