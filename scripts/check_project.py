@@ -25,7 +25,9 @@ REQUIRED_FILES = {
     ".github/workflows/project-validation.yml",
     "LICENSE",
     "README.md",
-    "README.en.md",
+    "README.en-US.md",
+    "docs/README.ru.md",
+    "docs/README.en-US.md",
     "SPDX_POLICY.toml",
     "PROVENANCE.toml",
     "scripts/check_project.py",
@@ -136,23 +138,145 @@ def markdown_link_errors(root: Path, relative_path: str, text: str) -> list[str]
 
 
 def language_pair_errors(root: Path, inventory: list[str]) -> list[str]:
+    """Require explicit Russian/en-US pairs and reject ambiguous legacy English names."""
     paths = set(inventory)
     errors: list[str] = []
+
+    if "README.en.md" in paths:
+        errors.append("README.en.md: use README.en-US.md for the English (US) home page")
+    if "README.md" not in paths:
+        errors.append("README.md: missing primary Russian home page")
+    if "README.en-US.md" not in paths:
+        errors.append("README.md: missing README.en-US.md English (US) language pair")
+
+    required_indexes = {"docs/README.ru.md", "docs/README.en-US.md"}
+    for required in sorted(required_indexes - paths):
+        errors.append(f"missing localized documentation index: {required}")
+
     for path in sorted(paths):
-        if path == "README.md":
-            if "README.en.md" not in paths:
-                errors.append("README.md: missing README.en.md language pair")
-        elif path == "README.en.md":
-            if "README.md" not in paths:
-                errors.append("README.en.md: missing README.md language pair")
-        elif path.startswith("docs/") and path.endswith(".ru.md"):
-            peer = path[:-6] + ".en.md"
+        if not path.startswith("docs/") or not path.endswith(".md"):
+            continue
+        if path.endswith(".en.md"):
+            errors.append(f"{path}: use the explicit .en-US.md locale suffix")
+        elif path.endswith(".ru.md"):
+            peer = path[:-6] + ".en-US.md"
             if peer not in paths:
-                errors.append(f"{path}: missing English pair {peer}")
-        elif path.startswith("docs/") and path.endswith(".en.md"):
-            peer = path[:-6] + ".ru.md"
+                errors.append(f"{path}: missing English (US) pair {peer}")
+        elif path.endswith(".en-US.md"):
+            peer = path[:-9] + ".ru.md"
             if peer not in paths:
                 errors.append(f"{path}: missing Russian pair {peer}")
+        else:
+            errors.append(f"{path}: documentation Markdown pages must declare .ru.md or .en-US.md")
+    return errors
+
+
+def localization_page_errors(relative_path: str, text: str) -> list[str]:
+    """Require page language/type metadata and same-locale page navigation."""
+    errors: list[str] = []
+    if relative_path == "README.md":
+        language = "ru"
+        counterpart = "README.en-US.md"
+        home = "README.md"
+        docs_index = "docs/README.ru.md"
+    elif relative_path == "README.en-US.md":
+        language = "en-US"
+        counterpart = "README.md"
+        home = "README.en-US.md"
+        docs_index = "docs/README.en-US.md"
+    elif relative_path.startswith("docs/") and relative_path.endswith(".ru.md"):
+        language = "ru"
+        counterpart = PurePosixPath(relative_path).name[:-6] + ".en-US.md"
+        home = "../README.md"
+        docs_index = "README.ru.md"
+    elif relative_path.startswith("docs/") and relative_path.endswith(".en-US.md"):
+        language = "en-US"
+        counterpart = PurePosixPath(relative_path).name[:-9] + ".ru.md"
+        home = "../README.en-US.md"
+        docs_index = "README.en-US.md"
+    else:
+        return errors
+
+    if language == "ru":
+        if not re.search(r"\*\*Язык страницы:\*\*\s*Русский \(основной\)", text):
+            errors.append(f"{relative_path}: missing primary Russian page-language declaration")
+        if not re.search(r"\*\*Тип страницы:\*\*\s*\S+", text):
+            errors.append(f"{relative_path}: missing page-type declaration")
+        if not re.search(r"\*\*(?:Навигация|Разделы):\*\*", text):
+            errors.append(f"{relative_path}: missing Russian navigation block")
+    else:
+        if not re.search(r"\*\*Page language:\*\*\s*English \(US\)", text):
+            errors.append(f"{relative_path}: missing English (US) page-language declaration")
+        if not re.search(r"\*\*Page type:\*\*\s*\S+", text):
+            errors.append(f"{relative_path}: missing page-type declaration")
+        if not re.search(r"\*\*Navigation:\*\*", text):
+            errors.append(f"{relative_path}: missing English navigation block")
+
+    for target, purpose in (
+        (counterpart, "language-pair switch"),
+        (home, "same-locale home-page navigation"),
+        (docs_index, "same-locale documentation navigation"),
+    ):
+        if not re.search(r"\]\(" + re.escape(target) + r"(?:#[^)]+)?\)", text):
+            errors.append(f"{relative_path}: missing {purpose} link to {target}")
+    return errors
+
+
+def documentation_index_errors(relative_path: str, text: str) -> list[str]:
+    """Prevent a localized documentation index from listing pages in the other locale."""
+    if relative_path == "docs/README.ru.md":
+        locale = "ru"
+        allowed_counterpart = "README.en-US.md"
+        required_groups = (
+            "## Основополагающие документы и политики",
+            "## Продукт и модель содержания",
+            "## Структура и качество",
+            "## История решений и источники",
+        )
+    elif relative_path == "docs/README.en-US.md":
+        locale = "en-US"
+        allowed_counterpart = "README.ru.md"
+        required_groups = (
+            "## Foundational documents and policies",
+            "## Product and content model",
+            "## Structure and quality",
+            "## Decision history and references",
+        )
+    else:
+        return []
+
+    errors: list[str] = []
+    for heading in required_groups:
+        if heading not in text:
+            errors.append(f"{relative_path}: missing page-type group {heading!r}")
+    in_fence = False
+    link_pattern = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+    source = Path(relative_path)
+    for line_number, line in enumerate(text.splitlines(), 1):
+        stripped = line.lstrip()
+        if stripped.startswith("```") or stripped.startswith("~~~"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        for match in link_pattern.finditer(line):
+            raw_target = match.group(1).strip().split(maxsplit=1)[0].strip("<>")
+            parsed = urlsplit(raw_target)
+            if parsed.scheme or parsed.netloc or not parsed.path:
+                continue
+            resolved = (source.parent / unquote(parsed.path)).as_posix()
+            if not resolved.startswith("docs/") or not resolved.endswith(".md"):
+                continue
+            if resolved == f"docs/{allowed_counterpart}":
+                continue
+            if locale == "ru" and resolved.endswith(".en-US.md"):
+                errors.append(
+                    f"{relative_path}:{line_number}: Russian index must not list English (US) page {raw_target}"
+                )
+            elif locale == "en-US" and resolved.endswith(".ru.md"):
+                errors.append(
+                    f"{relative_path}:{line_number}: English (US) index must not list Russian page {raw_target}"
+                )
     return errors
 
 
@@ -261,6 +385,8 @@ def validate_project(root: Path) -> list[str]:
         errors.extend(spdx_header_errors(relative_path, text))
         if path.suffix.lower() == ".md":
             errors.extend(markdown_link_errors(root, relative_path, text))
+            errors.extend(localization_page_errors(relative_path, text))
+            errors.extend(documentation_index_errors(relative_path, text))
 
     errors.extend(language_pair_errors(root, inventory))
 

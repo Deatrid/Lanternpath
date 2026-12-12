@@ -6,7 +6,8 @@ SPDX-License-Identifier: GPL-3.0-only
 # Lanternpath Decision Log
 
 **Status:** initial decisions · **Date:** 2026-12-12  
-**Russian edition:** [Журнал проектных решений](DECISION_LOG.ru.md)
+
+**Page language:** English (US) · **Русский:** [Русская версия](DECISION_LOG.ru.md) · **Page type:** Project decision log · **Navigation:** [Home](../README.en-US.md) · [Documentation](README.en-US.md)
 
 ## LANTERN-DEC-001 — Application purpose
 
@@ -55,3 +56,10 @@ SPDX-License-Identifier: GPL-3.0-only
 
 - **Status:** accepted.
 - **Decision:** Lanternpath starts as an independent repository with new Git history. Existing files, directories, images, code, and commits from Debian Personal Setup Guide and Moonwell are not transferred.
+
+## LANTERN-DEC-009 — Localised GitHub and documentation pages
+
+- **Status:** accepted.
+- **Decision:** the repository home page has two standalone editions: Russian `README.md` and English (US) `README.en-US.md`. Documentation has separate `docs/README.ru.md` and `docs/README.en-US.md` indexes that group pages by type and purpose.
+- **Navigation:** every page identifies its language and type, links to the home page and documentation in the current locale, and provides a switch to the language pair of the same page. Switching page type preserves the locale; switching locale preserves the page type.
+- **Rationale:** Russian is the primary localisation; separate pages and indexes make language ownership explicit and avoid mixed-language lists.

@@ -6,7 +6,8 @@ SPDX-License-Identifier: GPL-3.0-only
 # Модель доверия CI и GitHub
 
 **Статус:** исходная политика · **Версия:** 0.1 · **Дата:** 2026-12-12  
-**Английская редакция:** [CI and GitHub Trust Model](CI_TRUST_MODEL.en.md)
+
+**Язык страницы:** Русский (основной) · **English (US):** [English (US)](CI_TRUST_MODEL.en-US.md) · **Тип страницы:** Политика CI и доверия GitHub · **Навигация:** [Главная](../README.md) · [Документация](README.ru.md)
 
 ## 1. Назначение
 

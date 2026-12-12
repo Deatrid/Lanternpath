@@ -5,6 +5,9 @@ SPDX-License-Identifier: GPL-3.0-only
 
 # Lanternpath
 
+
+**Язык страницы:** Русский (основной) · **English (US):** [English (US)](README.en-US.md) · **Тип страницы:** Главная страница проекта · **Навигация:** [Главная](README.md) · [Документация](docs/README.ru.md)
+
 **Lanternpath** — небольшое портативное приложение для чтения руководства [Debian Personal Setup Guide](https://github.com/Deatrid/Debian-Personal-Setup-Guide) без постоянного подключения к интернету.
 
 Планируемые форматы распространения: **AppImage для Linux** и **portable EXE для Windows**. Приложение должно предоставлять удобный самостоятельный доступ к выбранной, зафиксированной версии руководства. Технический стек и способ упаковки пока не выбраны.
@@ -26,18 +29,11 @@ Lanternpath отделяет содержание руководства от с
 - **Clean Room:** требования и реализация формируются независимо; внешние источники изучаются, но охраняемые выражения не копируются без законного основания.
 - **Прослеживаемость:** оригинальные и сторонние материалы различаются, лицензии и происхождение фиксируются явно.
 
-## Документы проекта
+## Документация
 
-Основная нормативная редакция — русская. Английские документы публикуются отдельными файлами и должны сохранять смысл и требования русской редакции.
+Русская редакция является основной. Документы сгруппированы по типу и назначению; эта страница ведёт только к русскоязычным страницам документации.
 
-- [Основные принципы](docs/PROJECT_PRINCIPLES.ru.md) · [English](docs/PROJECT_PRINCIPLES.en.md)
-- [Модель содержания и офлайн-снимка](docs/CONTENT_MODEL.ru.md) · [English](docs/CONTENT_MODEL.en.md)
-- [Структура репозитория](docs/PROJECT_STRUCTURE.ru.md) · [English](docs/PROJECT_STRUCTURE.en.md)
-- [Контроль качества](docs/QUALITY_ASSURANCE.ru.md) · [English](docs/QUALITY_ASSURANCE.en.md)
-- [Политика SPDX и происхождения](docs/SPDX_POLICY.ru.md) · [English](docs/SPDX_POLICY.en.md)
-- [Модель доверия CI](docs/CI_TRUST_MODEL.ru.md) · [English](docs/CI_TRUST_MODEL.en.md)
-- [Журнал решений](docs/DECISION_LOG.ru.md) · [English](docs/DECISION_LOG.en.md)
-- [Реестр изученных источников](docs/REFERENCE_REGISTER.ru.md) · [English](docs/REFERENCE_REGISTER.en.md)
+[Открыть указатель документации на русском языке](docs/README.ru.md).
 
 ## Начальная проверка
 

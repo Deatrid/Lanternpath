@@ -5,6 +5,9 @@ SPDX-License-Identifier: GPL-3.0-only
 
 # Lanternpath
 
+
+**Page language:** English (US) · **Русский:** [Русская версия](README.md) · **Page type:** Project home · **Navigation:** [Home](README.en-US.md) · [Documentation](docs/README.en-US.md)
+
 **Lanternpath** is a small portable application for reading the [Debian Personal Setup Guide](https://github.com/Deatrid/Debian-Personal-Setup-Guide) without a permanent internet connection.
 
 Planned distribution formats are **AppImage for Linux** and a **portable EXE for Windows**. The application is intended to provide convenient access to a selected, pinned version of the guide. The technology stack and packaging implementation have not yet been selected.
@@ -26,18 +29,11 @@ The project follows an independently authored, Clean Room-inspired workflow and 
 - **Clean Room:** requirements and implementation are developed independently; external sources may be studied, but protected expression is not copied without a lawful basis.
 - **Traceability:** original and third-party materials remain distinguishable, with explicit licensing and provenance records.
 
-## Project documentation
+## Documentation
 
-Russian is the primary normative language. English documents are published separately and must preserve the meaning and requirements of the Russian editions.
+Russian is the primary language. Documents are grouped by page type and purpose; this page links only to English (US) documentation pages.
 
-- [Project principles](docs/PROJECT_PRINCIPLES.en.md) · [Русский](docs/PROJECT_PRINCIPLES.ru.md)
-- [Content and offline snapshot model](docs/CONTENT_MODEL.en.md) · [Русский](docs/CONTENT_MODEL.ru.md)
-- [Repository structure](docs/PROJECT_STRUCTURE.en.md) · [Русский](docs/PROJECT_STRUCTURE.ru.md)
-- [Quality assurance](docs/QUALITY_ASSURANCE.en.md) · [Русский](docs/QUALITY_ASSURANCE.ru.md)
-- [SPDX and provenance policy](docs/SPDX_POLICY.en.md) · [Русский](docs/SPDX_POLICY.ru.md)
-- [CI trust model](docs/CI_TRUST_MODEL.en.md) · [Русский](docs/CI_TRUST_MODEL.ru.md)
-- [Decision log](docs/DECISION_LOG.en.md) · [Русский](docs/DECISION_LOG.ru.md)
-- [Reviewed reference register](docs/REFERENCE_REGISTER.en.md) · [Русский](docs/REFERENCE_REGISTER.ru.md)
+[Open the English (US) documentation index](docs/README.en-US.md).
 
 ## Initial validation
 

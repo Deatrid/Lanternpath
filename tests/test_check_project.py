@@ -13,6 +13,9 @@ from pathlib import Path
 
 from scripts.check_project import (
     git_inventory,
+    language_pair_errors,
+    localization_page_errors,
+    documentation_index_errors,
     markdown_link_errors,
     sha256_file,
     spdx_header_errors,
@@ -78,6 +81,89 @@ class MarkdownLinkTests(unittest.TestCase):
             content = "```md\n[Missing](missing.md)\n```\n"
             (root / "README.md").write_text(content, encoding="utf-8")
             self.assertEqual(markdown_link_errors(root, "README.md", content), [])
+
+
+class LocalizationPairTests(unittest.TestCase):
+    def test_requires_english_us_home_page_and_localized_indexes(self) -> None:
+        paths = ["README.md", "docs/README.ru.md", "docs/README.en-US.md"]
+        errors = language_pair_errors(Path("."), paths)
+        self.assertTrue(any("README.en-US.md" in item for item in errors))
+
+    def test_requires_matching_en_us_document_pair(self) -> None:
+        paths = [
+            "README.md",
+            "README.en-US.md",
+            "docs/README.ru.md",
+            "docs/README.en-US.md",
+            "docs/POLICY.ru.md",
+        ]
+        errors = language_pair_errors(Path("."), paths)
+        self.assertTrue(any("POLICY.en-US.md" in item for item in errors))
+
+    def test_rejects_ambiguous_english_suffix(self) -> None:
+        paths = [
+            "README.md",
+            "README.en-US.md",
+            "docs/README.ru.md",
+            "docs/README.en-US.md",
+            "docs/POLICY.en.md",
+        ]
+        errors = language_pair_errors(Path("."), paths)
+        self.assertTrue(any(".en-US.md locale suffix" in item for item in errors))
+
+
+class LocalizationNavigationTests(unittest.TestCase):
+    def test_accepts_russian_home_navigation(self) -> None:
+        content = (
+            "**Язык страницы:** Русский (основной)\n"
+            "**Тип страницы:** Главная страница проекта\n"
+            "**Навигация:** [Главная](README.md) · [Документация](docs/README.ru.md)\n"
+            "[English (US)](README.en-US.md)\n"
+        )
+        self.assertEqual(localization_page_errors("README.md", content), [])
+
+    def test_rejects_missing_english_locale_switch(self) -> None:
+        content = (
+            "**Page language:** English (US)\n"
+            "**Page type:** Project home\n"
+            "**Navigation:** [Home](README.en-US.md) · [Documentation](docs/README.en-US.md)\n"
+        )
+        errors = localization_page_errors("README.en-US.md", content)
+        self.assertTrue(any("language-pair switch" in item for item in errors))
+
+    def test_rejects_wrong_locale_in_documentation_index(self) -> None:
+        content = (
+            "# Russian documentation\n"
+            "[Russian policy](POLICY.ru.md)\n"
+            "[English policy](POLICY.en-US.md)\n"
+            "[English index](README.en-US.md)\n"
+        )
+        errors = documentation_index_errors("docs/README.ru.md", content)
+        self.assertTrue(any("must not list English (US) page" in item for item in errors))
+
+
+    def test_rejects_documentation_index_without_page_type_groups(self) -> None:
+        content = (
+            "# Russian documentation\n"
+            "## Only one group\n"
+            "[Russian policy](POLICY.ru.md)\n"
+            "[English index](README.en-US.md)\n"
+        )
+        errors = documentation_index_errors("docs/README.ru.md", content)
+        self.assertTrue(any("missing page-type group" in item for item in errors))
+
+    def test_accepts_language_switch_but_rejects_no_same_locale_links(self) -> None:
+        content = (
+            "# English documentation\n"
+            "## Foundational documents and policies\n"
+            "## Product and content model\n"
+            "## Structure and quality\n"
+            "## Decision history and references\n"
+            "[Russian index](README.ru.md)\n"
+            "[English policy](POLICY.en-US.md)\n"
+        )
+        errors = documentation_index_errors("docs/README.en-US.md", content)
+        self.assertEqual(errors, [])
 
 
 class ProvenanceTests(unittest.TestCase):

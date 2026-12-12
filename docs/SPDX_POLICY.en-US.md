@@ -6,7 +6,8 @@ SPDX-License-Identifier: GPL-3.0-only
 # SPDX and Provenance Policy
 
 **Status:** normative policy · **Version:** 0.1 · **Date:** 2026-12-12  
-**Russian edition:** [Политика SPDX и происхождения](SPDX_POLICY.ru.md)
+
+**Page language:** English (US) · **Русский:** [Русская версия](SPDX_POLICY.ru.md) · **Page type:** Licensing and provenance policy · **Navigation:** [Home](../README.en-US.md) · [Documentation](README.en-US.md)
 
 ## 1. Purpose
 
