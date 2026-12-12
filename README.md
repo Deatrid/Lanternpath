@@ -6,7 +6,9 @@ SPDX-License-Identifier: GPL-3.0-only
 # Lanternpath
 
 
-**Язык страницы:** Русский (основной) · **English (US):** [English (US)](README.en-US.md) · **Тип страницы:** Главная страница проекта · **Навигация:** [Главная](README.md) · [Документация](docs/README.ru.md)
+![ЯЗЫК](assets/language-label-ru.png)![РУССКИЙ — текущий язык](assets/language-ru-active.png)![LANGUAGE](assets/language-label-en.png)[![ENGLISH (US) — сменить язык](assets/language-en-inactive.png)](README.en-US.md)
+
+**Тип страницы:** Главная страница проекта · **Навигация:** [Главная](README.md) · [Документация](docs/README.ru.md)
 
 **Lanternpath** — небольшое портативное приложение для чтения руководства [Debian Personal Setup Guide](https://github.com/Deatrid/Debian-Personal-Setup-Guide) без постоянного подключения к интернету.
 

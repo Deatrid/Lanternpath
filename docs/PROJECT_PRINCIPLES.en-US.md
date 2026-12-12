@@ -8,7 +8,9 @@ SPDX-License-Identifier: GPL-3.0-only
 **Status:** initial normative document · **Version:** 0.2 · **Date:** 2026-12-12
 **Primary edition:** Russian
 
-**Page language:** English (US) · **Русский:** [Русская версия](PROJECT_PRINCIPLES.ru.md) · **Page type:** Foundational project policy · **Navigation:** [Home](../README.en-US.md) · [Documentation](README.en-US.md)
+![ЯЗЫК](../assets/language-label-ru.png)[![РУССКИЙ — switch to Russian](../assets/language-ru-inactive.png)](PROJECT_PRINCIPLES.ru.md)![LANGUAGE](../assets/language-label-en.png)![ENGLISH (US) — current language](../assets/language-en-active.png)
+
+**Page type:** Foundational project policy · **Navigation:** [Home](../README.en-US.md) · [Documentation](README.en-US.md)
 
 ## Purpose
 

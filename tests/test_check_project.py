@@ -17,6 +17,7 @@ from scripts.check_project import (
     localization_page_errors,
     documentation_index_errors,
     markdown_link_errors,
+    media_sidecar_errors,
     sha256_file,
     spdx_header_errors,
     update_provenance,
@@ -211,6 +212,76 @@ class ProvenanceTests(unittest.TestCase):
             self.assertIn("tracked.txt", paths)
             self.assertIn("untracked.txt", paths)
             self.assertNotIn("ignored.txt", paths)
+
+
+class LinkedImageMarkdownTests(unittest.TestCase):
+    def test_checks_local_image_source_inside_linked_image(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "assets").mkdir()
+            (root / "assets/button.png").write_bytes(b"image")
+            content = "[![English](assets/button.png)](README.md)\n"
+            (root / "index.md").write_text(content, encoding="utf-8")
+            self.assertEqual(markdown_link_errors(root, "index.md", content), [])
+
+    def test_rejects_missing_image_source_inside_linked_image(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            content = "[![English](assets/missing.png)](README.md)\n"
+            (root / "index.md").write_text(content, encoding="utf-8")
+            errors = markdown_link_errors(root, "index.md", content)
+            self.assertTrue(any("missing local link target: assets/missing.png" in item for item in errors))
+
+
+class MediaSidecarTests(unittest.TestCase):
+    def _sidecar(self, asset: str, digest: str) -> str:
+        return (
+            "# SPDX-FileCopyrightText: 2026 Deatrid\n"
+            "# SPDX-License-Identifier: GPL-3.0-only\n"
+            f'asset = "{asset}"\n'
+            'media_type = "image/png"\n'
+            'classification = "project-original"\n'
+            'origin = "created-for-project"\n'
+            'license = "GPL-3.0-only"\n'
+            'copyright = ["2026 Deatrid"]\n'
+            'purpose = "Language selector segment."\n'
+            f'sha256 = "{digest}"\n'
+        )
+
+    def test_accepts_png_with_matching_sidecar(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "assets").mkdir()
+            data = bytes.fromhex("89504e470d0a1a0a") + b"minimal-test-payload"
+            (root / "assets/button.png").write_bytes(data)
+            digest = hashlib.sha256(data).hexdigest()
+            content = self._sidecar("assets/button.png", digest)
+            self.assertEqual(
+                media_sidecar_errors(root, "assets/button.png.license.toml", content),
+                [],
+            )
+
+    def test_rejects_sidecar_with_wrong_asset_digest(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "assets").mkdir()
+            data = bytes.fromhex("89504e470d0a1a0a") + b"minimal-test-payload"
+            (root / "assets/button.png").write_bytes(data)
+            content = self._sidecar("assets/button.png", "0" * 64)
+            errors = media_sidecar_errors(root, "assets/button.png.license.toml", content)
+            self.assertTrue(any("SHA-256 does not match" in item for item in errors))
+
+
+class LinkedImageLocalizationTests(unittest.TestCase):
+    def test_accepts_linked_image_as_language_pair_switch(self) -> None:
+        content = (
+            "**Page language:** English (US)\n"
+            "**Page type:** Project home\n"
+            "**Navigation:** [Home](README.en-US.md) · [Documentation](docs/README.en-US.md)\n"
+            "[![Russian language button](assets/language-ru-inactive.png)](README.md)\n"
+        )
+        self.assertEqual(localization_page_errors("README.en-US.md", content), [])
+
 
 
 if __name__ == "__main__":

@@ -7,7 +7,9 @@ SPDX-License-Identifier: GPL-3.0-only
 
 **Статус:** исходная политика · **Версия:** 0.1 · **Дата:** 2026-12-12  
 
-**Язык страницы:** Русский (основной) · **English (US):** [English (US)](CI_TRUST_MODEL.en-US.md) · **Тип страницы:** Политика CI и доверия GitHub · **Навигация:** [Главная](../README.md) · [Документация](README.ru.md)
+![ЯЗЫК](../assets/language-label-ru.png)![РУССКИЙ — текущий язык](../assets/language-ru-active.png)![LANGUAGE](../assets/language-label-en.png)[![ENGLISH (US) — сменить язык](../assets/language-en-inactive.png)](CI_TRUST_MODEL.en-US.md)
+
+**Тип страницы:** Политика CI и доверия GitHub · **Навигация:** [Главная](../README.md) · [Документация](README.ru.md)
 
 ## 1. Назначение
 

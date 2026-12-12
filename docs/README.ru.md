@@ -5,7 +5,9 @@ SPDX-License-Identifier: GPL-3.0-only
 
 # Документация Lanternpath
 
-**Язык страницы:** Русский (основной) · **English (US):** [English (US)](README.en-US.md) · **Тип страницы:** Указатель документации · **Навигация:** [Главная](../README.md) · [Документация](README.ru.md)
+![ЯЗЫК](../assets/language-label-ru.png)![РУССКИЙ — текущий язык](../assets/language-ru-active.png)![LANGUAGE](../assets/language-label-en.png)[![ENGLISH (US) — сменить язык](../assets/language-en-inactive.png)](README.en-US.md)
+
+**Тип страницы:** Указатель документации · **Навигация:** [Главная](../README.md) · [Документация](README.ru.md)
 
 Эта страница содержит только русскоязычные документы Lanternpath. Документы сгруппированы по типу и назначению. Русская редакция является основной; английская (США) редакция доступна через переключатель языка на этой странице и на каждой странице документа.
 

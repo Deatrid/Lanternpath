@@ -7,7 +7,9 @@ SPDX-License-Identifier: GPL-3.0-only
 
 **Review date:** 2026-12-12 · **Status:** initial record  
 
-**Page language:** English (US) · **Русский:** [Русская версия](REFERENCE_REGISTER.ru.md) · **Page type:** Reference and concepts register · **Navigation:** [Home](../README.en-US.md) · [Documentation](README.en-US.md)
+![ЯЗЫК](../assets/language-label-ru.png)[![РУССКИЙ — switch to Russian](../assets/language-ru-inactive.png)](REFERENCE_REGISTER.ru.md)![LANGUAGE](../assets/language-label-en.png)![ENGLISH (US) — current language](../assets/language-en-active.png)
+
+**Page type:** Reference and concepts register · **Navigation:** [Home](../README.en-US.md) · [Documentation](README.en-US.md)
 
 This register records the public materials reviewed while forming Lanternpath and the ideas extracted at a conceptual level. An entry does not grant permission to copy source files or protected expression.
 

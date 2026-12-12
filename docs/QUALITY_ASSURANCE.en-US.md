@@ -7,7 +7,9 @@ SPDX-License-Identifier: GPL-3.0-only
 
 **Status:** initial policy · **Version:** 0.2 · **Date:** 2026-12-12
 
-**Page language:** English (US) · **Русский:** [Русская версия](QUALITY_ASSURANCE.ru.md) · **Page type:** Quality assurance policy · **Navigation:** [Home](../README.en-US.md) · [Documentation](README.en-US.md)
+![ЯЗЫК](../assets/language-label-ru.png)[![РУССКИЙ — switch to Russian](../assets/language-ru-inactive.png)](QUALITY_ASSURANCE.ru.md)![LANGUAGE](../assets/language-label-en.png)![ENGLISH (US) — current language](../assets/language-en-active.png)
+
+**Page type:** Quality assurance policy · **Navigation:** [Home](../README.en-US.md) · [Documentation](README.en-US.md)
 
 ## 1. Quality model
 
@@ -26,6 +28,9 @@ Quality is checked at several levels. Passing one automated check does not mean 
 
 
 GitHub page localisation checks cover the Russian home page `README.md`, the English (US) home page `README.en-US.md`, both documentation indexes, and paired `.ru.md` / `.en-US.md` files. Every page is checked for its declared language and page type, a link to its language pair, and links to the home page and documentation index in the same locale. Indexes must group documents by type and must not list documents in the other locale.
+
+
+The language selector uses local PNG segments. The active locale is shown as a blue, non-linked state; the inactive locale is a linked button that opens the corresponding page. The image alternatives identify both labels and the action. Review both rendered locale states in GitHub and confirm that all links work without network-hosted assets.
 
 ## 2. Content validation
 

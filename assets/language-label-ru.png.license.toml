@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Deatrid
+# SPDX-License-Identifier: GPL-3.0-only
+asset = "assets/language-label-ru.png"
+media_type = "image/png"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+purpose = "Russian language label segment in the GitHub Markdown language selector."
+sha256 = "1bfb053f7e748a339ac5e175c5607a0225953930cacb9b1ab1d9af7e7f50f6e5"

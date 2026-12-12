@@ -34,6 +34,7 @@ REQUIRED_FILES = {
     "tests/test_check_project.py",
 }
 HEADER_LINES = 12
+PNG_SIGNATURE = bytes.fromhex("89504e470d0a1a0a")
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -57,6 +58,42 @@ def git_inventory(root: Path) -> list[str]:
 
 def parse_toml(path: Path) -> dict:
     return tomllib.loads(path.read_text(encoding="utf-8"))
+
+
+def media_sidecar_errors(root: Path, relative_path: str, text: str) -> list[str]:
+    """Validate the exact TOML sidecar for a project-authored PNG asset."""
+    if not relative_path.endswith(".png.license.toml"):
+        return [f"{relative_path}: media sidecars must use the exact .png.license.toml suffix"]
+    asset_relative = relative_path[:-len(".license.toml")]
+    asset_path = root / asset_relative
+    if not asset_path.is_file() or asset_path.is_symlink():
+        return [f"{relative_path}: referenced PNG asset is missing or not a regular file"]
+    errors: list[str] = []
+    try:
+        metadata = tomllib.loads(text)
+        data = asset_path.read_bytes()
+    except (OSError, tomllib.TOMLDecodeError) as exc:
+        return [f"{relative_path}: cannot read media sidecar or asset: {exc}"]
+    if not data.startswith(PNG_SIGNATURE):
+        errors.append(f"{asset_relative}: invalid PNG signature")
+    expected = {
+        "asset": asset_relative,
+        "media_type": "image/png",
+        "classification": "project-original",
+        "origin": "created-for-project",
+        "license": PROJECT_LICENSE,
+    }
+    for key, value in expected.items():
+        if metadata.get(key) != value:
+            errors.append(f"{relative_path}: {key} must be {value!r}")
+    copyright = metadata.get("copyright")
+    if not isinstance(copyright, list) or not any(str(item).strip() for item in copyright):
+        errors.append(f"{relative_path}: copyright must contain a non-empty rights-holder record")
+    if not isinstance(metadata.get("purpose"), str) or not metadata["purpose"].strip():
+        errors.append(f"{relative_path}: purpose must be a non-empty string")
+    if metadata.get("sha256") != sha256_bytes(data):
+        errors.append(f"{relative_path}: SHA-256 does not match {asset_relative}")
+    return errors
 
 
 def spdx_header_errors(relative_path: str, text: str) -> list[str]:
@@ -374,6 +411,16 @@ def validate_project(root: Path) -> list[str]:
             continue
         if relative_path == "LICENSE":
             continue
+        if path.suffix.lower() == ".png":
+            sidecar = f"{relative_path}.license.toml"
+            if sidecar not in inventory_set:
+                errors.append(f"{relative_path}: missing exact media sidecar {sidecar}")
+            try:
+                if not path.read_bytes().startswith(PNG_SIGNATURE):
+                    errors.append(f"{relative_path}: invalid PNG signature")
+            except OSError as exc:
+                errors.append(f"{relative_path}: cannot read binary media: {exc}")
+            continue
         if path.suffix.lower() not in SUPPORTED_SUFFIXES and path.name not in SUPPORTED_NAMES:
             errors.append(f"{relative_path}: unsupported file format; define a reviewed sidecar policy first")
             continue
@@ -383,6 +430,8 @@ def validate_project(root: Path) -> list[str]:
             errors.append(f"{relative_path}: cannot read UTF-8 text: {exc}")
             continue
         errors.extend(spdx_header_errors(relative_path, text))
+        if relative_path.endswith(".png.license.toml"):
+            errors.extend(media_sidecar_errors(root, relative_path, text))
         if path.suffix.lower() == ".md":
             errors.extend(markdown_link_errors(root, relative_path, text))
             errors.extend(localization_page_errors(relative_path, text))
@@ -406,6 +455,11 @@ def validate_project(root: Path) -> list[str]:
                 errors.append("SPDX_POLICY.toml: LICENSE must be classified as license-text")
             if set(policy.get("files", {})) != {"LICENSE"}:
                 errors.append("SPDX_POLICY.toml: only the exact LICENSE path is excepted in the initial foundation")
+            media_policy = policy.get("media_policy", {})
+            if media_policy.get("supported_formats") != ["image/png"]:
+                errors.append("SPDX_POLICY.toml: media_policy.supported_formats must contain only image/png")
+            if media_policy.get("sidecar_suffix") != ".license.toml":
+                errors.append("SPDX_POLICY.toml: media_policy.sidecar_suffix must be .license.toml")
             expected_license_hash = project_policy.get("license_sha256", "")
             actual_license_hash = sha256_file(root / "LICENSE") if (root / "LICENSE").is_file() else ""
             if not expected_license_hash or expected_license_hash == "PENDING":
