@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Deatrid
+# SPDX-License-Identifier: GPL-3.0-only
+* text=auto eol=lf
+
+# Binary application and media formats (for future use).
+*.AppImage binary
+*.exe binary
+*.dll binary
+*.so binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.wav binary
+*.ogg binary
+*.mp3 binary

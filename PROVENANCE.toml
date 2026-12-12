@@ -1,0 +1,217 @@
+# SPDX-FileCopyrightText: 2026 Deatrid
+# SPDX-License-Identifier: GPL-3.0-only
+# Per-file provenance and SHA-256 inventory.
+# PROVENANCE.toml is excluded from its own digest list to avoid recursive hashing.
+
+[meta]
+schema_version = 1
+algorithm = "SHA-256"
+self_integrity = "PROVENANCE.toml is anchored by its Git blob and containing commit; self-hashing is excluded."
+
+[[files]]
+path = ".editorconfig"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "b42aa16b7a514d94907ffd8f782ea595e61b4c7152c8dda76e303422a39a7180"
+
+[[files]]
+path = ".gitattributes"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "ef90128673df1d266bcef17f3ae52578055827445f42b037fb30efa58b11c9ac"
+
+[[files]]
+path = ".github/workflows/project-validation.yml"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "14c232cca6f6922277fed783e93d136b6ce96edb69eff1223ed00a9e16740c8c"
+
+[[files]]
+path = ".gitignore"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "a35163bc8f50747b64160f71620ea72a829f946e70b11d1b301357f6676deb9a"
+
+[[files]]
+path = "LICENSE"
+classification = "license-text"
+origin = "https://www.gnu.org/licenses/gpl-3.0.txt"
+source = "https://www.gnu.org/licenses/gpl-3.0.txt"
+rights_holder = "Free Software Foundation, Inc."
+sha256 = "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+
+[[files]]
+path = "README.en.md"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "ed05565acf60f77e38b705153c73dcaf81c3ace4c27057def5196289fbd9747b"
+
+[[files]]
+path = "README.md"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "a08e3f3d9c2ad11c14e1f39125e0fd752eb04506531f9b8550c401d4df546b24"
+
+[[files]]
+path = "SPDX_POLICY.toml"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "4d1d89aa68b823425ba08c787bb85110dfa58d98ab9be381a45863706865a29c"
+
+[[files]]
+path = "docs/CI_TRUST_MODEL.en.md"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "d936f72c205e3582b7d85da1d6adc7d78061c2b319badc002290f64b69b56be9"
+
+[[files]]
+path = "docs/CI_TRUST_MODEL.ru.md"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "fa1697a0688e7ca98b2cafc79c1b22454cd3dd7bd2be70a1511b88d46d016ae5"
+
+[[files]]
+path = "docs/CONTENT_MODEL.en.md"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "df666288c961317b9e3f2d55a9bb05485588febf1ca197157b6db790bf70689e"
+
+[[files]]
+path = "docs/CONTENT_MODEL.ru.md"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "77fd4795828068749c3d478e0154d0cf26304c5a149af9382cdd4bc539616ca6"
+
+[[files]]
+path = "docs/DECISION_LOG.en.md"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "e867df3ed1046c507eb89f8036d41ff5f7d0def9ae12ab67c2461d58ed745569"
+
+[[files]]
+path = "docs/DECISION_LOG.ru.md"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "78ff574398ee270e89f4d179cdc8d7fcc759c5f9ecd2b94ea210fadac860099b"
+
+[[files]]
+path = "docs/PROJECT_PRINCIPLES.en.md"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "0ac6e7e3deda84c393dd449611e2ef3f00fe4b57e37c2192fd436ab44267a100"
+
+[[files]]
+path = "docs/PROJECT_PRINCIPLES.ru.md"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "a531b8fc5b4829b25d3f352328856d56a1d20ffb87cb999bf62739ad1f5c86bd"
+
+[[files]]
+path = "docs/PROJECT_STRUCTURE.en.md"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "4e42dee337c8b32833246536d02b93270886b549489fb1fdf4cb27d499e92fe5"
+
+[[files]]
+path = "docs/PROJECT_STRUCTURE.ru.md"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "857d4c92c30631841227306448078a0fa9d3c1763e43856efc986c5711bd0468"
+
+[[files]]
+path = "docs/QUALITY_ASSURANCE.en.md"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "35749139669102e9f4d9a591807fe828a7978358df489b4f8601e5c044a79d42"
+
+[[files]]
+path = "docs/QUALITY_ASSURANCE.ru.md"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "a842417a16207cab772b8c7d81b210483fd87fc407bfec65ae972d7fb00cbd8c"
+
+[[files]]
+path = "docs/REFERENCE_REGISTER.en.md"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "1edeb8b651949a897e8c43c37fc1ea55619bec23fcb1623c727f028239d460a4"
+
+[[files]]
+path = "docs/REFERENCE_REGISTER.ru.md"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "3a246c00720b53415b7d08dec8999edd6210af0281292458dd12658f810b6803"
+
+[[files]]
+path = "docs/SPDX_POLICY.en.md"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "4c5c5b5c3336900f82f4daa1142fe8fd422be3d1b7755fd525d8e901082a1b0a"
+
+[[files]]
+path = "docs/SPDX_POLICY.ru.md"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "368989a528a7cfb01a685abac94e50586021025789a4ec29292cf648f783e544"
+
+[[files]]
+path = "scripts/check_project.py"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "604ce49e4c29e152ce5d75b773e2892076fd01f5aadc202a21358e22363771e6"
+
+[[files]]
+path = "tests/test_check_project.py"
+classification = "project-original"
+origin = "created-for-project"
+license = "GPL-3.0-only"
+copyright = ["2026 Deatrid"]
+sha256 = "c194b586314bd97503d616564c7736823d8419a557791ff45bba6640379ed28f"

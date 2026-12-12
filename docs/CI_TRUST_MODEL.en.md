@@ -1,0 +1,51 @@
+<!--
+SPDX-FileCopyrightText: 2026 Deatrid
+SPDX-License-Identifier: GPL-3.0-only
+-->
+
+# CI and GitHub Trust Model
+
+**Status:** initial policy · **Version:** 0.1 · **Date:** 2026-12-12  
+**Russian edition:** [Модель доверия CI и GitHub](CI_TRUST_MODEL.ru.md)
+
+## 1. Purpose
+
+CI validates the repository and validator tests. Until the application is implemented, the workflow does not build AppImage or EXE files and does not claim to test a GUI.
+
+## 2. Minimum workflow permissions
+
+- Events: `push`, `pull_request`, and manual `workflow_dispatch`.
+- `GITHUB_TOKEN` permissions: `contents: read` only.
+- The workflow receives no secrets, does not publish releases, and does not modify branches.
+- It uses ordinary `pull_request`, not the privileged `pull_request_target` event.
+- Checkout does not persist credentials in the local Git configuration (`persist-credentials: false`).
+- The GitHub Action is pinned to a full commit SHA rather than a movable tag.
+- The workflow does not publish, deploy, or push commits.
+
+## 3. Current CI checks
+
+1. Runs the validator's Python unit tests.
+2. Checks required files, SPDX headers, classifications, and the provenance register.
+3. Verifies file and LICENSE SHA-256 values.
+4. Checks local Markdown links and localisation pairs.
+
+The single required status context is named `Validate repository and project policy`.
+
+## 4. Main branch protection
+
+After creating the GitHub repository, enable an active ruleset for `refs/heads/main`:
+
+- changes to `main` must arrive through Pull Requests;
+- required strict status check: `Validate repository and project policy`; the check must apply to the current HEAD and the branch must be up to date with its base;
+- force pushes and deletion of the main branch are prohibited;
+- all review conversations must be resolved; stale approvals must be dismissed after new changes if approvals become required in the future;
+- a personal repository with one maintainer may require zero approvals; revisit this when independent maintainers join;
+- the owner is not granted a default bypass.
+
+GitHub settings are not part of the local repository and must be verified separately after the remote repository is created.
+
+## 5. Trust boundary
+
+Scripts and tests running on a modifiable Pull Request are treated as untrusted code. CI therefore provides no secrets or write permissions. Future release workflows must be separated from Pull Request validation, use minimum permissions, and receive a separate audit.
+
+Until a release process exists, do not create signing tokens, keys, publishing secrets, or automatic application updates.

@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Deatrid
+# SPDX-License-Identifier: GPL-3.0-only
+# Exact-path exception for the unmodified GNU GPL version 3 licence text.
+
+[policy]
+schema_version = 1
+project_license = "GPL-3.0-only"
+license_file = "LICENSE"
+license_sha256 = "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+
+[files."LICENSE"]
+classification = "license-text"
+reason = "Complete, unmodified GNU GPL version 3 text; no Lanternpath authorship claim."
+source = "https://www.gnu.org/licenses/gpl-3.0.txt"
+rights_holder = "Free Software Foundation, Inc."

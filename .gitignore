@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Deatrid
+# SPDX-License-Identifier: GPL-3.0-only
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated output (future build system)
+/build/
+/dist/
+/out/
+
+# Local editor and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
