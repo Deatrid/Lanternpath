@@ -54,7 +54,7 @@ classification = "project-original"
 origin = "created-for-project"
 license = "GPL-3.0-only"
 copyright = ["2026 Deatrid"]
-sha256 = "fc24c45325ba140d9ea9ce1462c1b04f6b89b1e477e7c6f33b4defb8f0b48b9f"
+sha256 = "fd5f46a27b5d1500fece7a68d725c98b8b977d6387313b71c6d3111dc5309924"
 
 [[files]]
 path = "README.md"
@@ -62,7 +62,7 @@ classification = "project-original"
 origin = "created-for-project"
 license = "GPL-3.0-only"
 copyright = ["2026 Deatrid"]
-sha256 = "c6ce81bab570c129444d36124daf569958f1485d33e9a852fa728e744293eac9"
+sha256 = "8fdc9607630bf0de1526dec3504ea1c5b6209b67b38b3c2353d2e2a831766c38"
 
 [[files]]
 path = "SPDX_POLICY.toml"
@@ -278,7 +278,7 @@ classification = "project-original"
 origin = "created-for-project"
 license = "GPL-3.0-only"
 copyright = ["2026 Deatrid"]
-sha256 = "064f7e18718864b0fcb8c6875a42c74f139997ae3cd4823074087a76ed74e71b"
+sha256 = "4a5557645a5a97ed6d5a1f03bee717e1f63d4ec8ce740e950fbe5a7f5c7dc8a8"
 
 [[files]]
 path = "assets/language-label-ru.png.license.toml"
@@ -326,4 +326,4 @@ classification = "project-original"
 origin = "created-for-project"
 license = "GPL-3.0-only"
 copyright = ["2026 Deatrid"]
-sha256 = "0c6e946bcc1cb24755527fede515299c2ce1c0649107e620f59e6226aa222a6f"
+sha256 = "54dbfba934b12fd29efe8e66a43507f6ad7d9a9169be5814fd1d02e025bd9240"

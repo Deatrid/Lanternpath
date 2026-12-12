@@ -19,7 +19,14 @@ Lanternpath targets Linux and Windows. Each release is intended to include a spe
 
 The initial governance and repository foundation is in place. Requirements for content, localisation, offline operation, licensing, and material provenance are documented.
 
-**Not yet implemented:** the application and its interface, guide snapshot import, in-app offline navigation and local search, AppImage builds, and portable EXE builds. No installable files or releases are available yet.
+**Not yet implemented:**
+
+- The application and its interface.
+- Guide snapshot import.
+- In-app offline navigation and local search.
+- AppImage and portable EXE builds.
+
+No installable files or releases are available yet.
 
 ## Purpose and content source
 
